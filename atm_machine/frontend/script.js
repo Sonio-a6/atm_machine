@@ -1,5 +1,5 @@
 // IMPORTANT: Change this URL to your live Render backend URL before deploying to Vercel!
-const BACKEND_URL = "http://localhost:https://atm-machine-fkez.onrender.com";
+const BACKEND_URL = "https://atm-machine-fkez.onrender.com";
 const socket = io(BACKEND_URL);
 const terminalOutput = document.getElementById('terminal-output');
 const terminalInput = document.getElementById('terminal-input');

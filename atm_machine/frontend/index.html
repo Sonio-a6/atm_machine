@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web ATM - Virtual Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="atm-container glass-card">
+        <header>
+            <h1><span class="gradient-text">Virtual ATM</span></h1>
+            <p class="status connected">● Connected to Java VM</p>
+        </header>
+
+        <div class="atm-screen">
+            <div id="terminal-output" class="terminal-content">
+                Waiting for server connection...
+            </div>
+            
+            <div class="input-line">
+                <span class="prompt">></span>
+                <input type="text" id="terminal-input" autocomplete="off" autofocus placeholder="Type here or use keypad..." />
+            </div>
+        </div>
+
+        <div class="atm-keypad">
+            <button class="key num">1</button>
+            <button class="key num">2</button>
+            <button class="key num">3</button>
+            <button class="key fn cancel">CLEAR</button>
+            
+            <button class="key num">4</button>
+            <button class="key num">5</button>
+            <button class="key num">6</button>
+            <button class="key fn clear">BACK</button>
+            
+            <button class="key num">7</button>
+            <button class="key num">8</button>
+            <button class="key num">9</button>
+            <button class="key fn empty"></button>
+            
+            <button class="key num dot">.</button>
+            <button class="key num">0</button>
+            <button class="key num empty"></button>
+            <button class="key fn enter">ENTER</button>
+        </div>
+    </main>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

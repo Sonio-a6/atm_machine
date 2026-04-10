@@ -1,5 +1,5 @@
 // IMPORTANT: Change this URL to your live Render backend URL before deploying to Vercel!
-const BACKEND_URL = "http://localhost:3000"; 
+const BACKEND_URL = "http://localhost:https://atm-machine-fkez.onrender.com";
 const socket = io(BACKEND_URL);
 const terminalOutput = document.getElementById('terminal-output');
 const terminalInput = document.getElementById('terminal-input');
@@ -21,7 +21,7 @@ socket.on('disconnect', () => {
 
 socket.on('terminal_output', (data) => {
     let rawData = data.toString();
-    
+
     if (rawData.includes('\x1b[2J') || rawData.includes('\x1b[H')) {
         terminalOutput.innerHTML = '';
         rawData = rawData.replace(/\x1b\[[H|2J]+/g, '');
@@ -36,7 +36,7 @@ socket.on('terminal_output', (data) => {
 
 function sendCommand() {
     const val = terminalInput.value;
-    if(val.trim() !== '') {
+    if (val.trim() !== '') {
         terminalOutput.innerHTML += val + '\n';
     }
     socket.emit('terminal_input', val);

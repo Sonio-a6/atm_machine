@@ -1,3 +1,9 @@
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -6,12 +12,50 @@ public class AtmMachine {
     private double balance;
     private final String pin;
     private final List<String> transactionHistory;
+    private static final String DATA_FILE = "atm_data.txt";
 
     public AtmMachine(double initialBalance, String initialPin) {
-        this.balance = initialBalance;
         this.pin = initialPin;
         this.transactionHistory = new ArrayList<>();
-        this.transactionHistory.add("Account Initialized. Balance: Rs: " + String.format("%.2f", initialBalance));
+        
+        if (!loadState()) {
+            this.balance = initialBalance;
+            this.transactionHistory.add("Account Initialized. Balance: Rs: " + String.format("%.2f", initialBalance));
+            saveState();
+        }
+    }
+
+    private boolean loadState() {
+        File file = new File(DATA_FILE);
+        if (!file.exists()) {
+            return false;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String balanceLine = reader.readLine();
+            if (balanceLine != null) {
+                this.balance = Double.parseDouble(balanceLine);
+            }
+            this.transactionHistory.clear();
+            String historyLine;
+            while ((historyLine = reader.readLine()) != null) {
+                this.transactionHistory.add(historyLine);
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void saveState() {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(DATA_FILE))) {
+            writer.println(this.balance);
+            for (String record : transactionHistory) {
+                writer.println(record);
+            }
+        } catch (IOException e) {
+            System.err.println("Error saving state.");
+        }
     }
 
     public boolean login(Scanner scanner) {
@@ -55,6 +99,7 @@ public class AtmMachine {
             String receipt = String.format("Deposited: Rs: %.2f | New balance: Rs: %.2f", amount, balance);
             transactionHistory.add(receipt);
             System.out.println("Successfully " + receipt);
+            saveState();
         } else {
             System.out.println("Invalid deposit amount.");
         }
@@ -66,6 +111,7 @@ public class AtmMachine {
             String receipt = String.format("Withdrew:  Rs: %.2f | Remaining balance: Rs: %.2f", amount, balance);
             transactionHistory.add(receipt);
             System.out.println("Successfully " + receipt);
+            saveState();
         } else if (amount > balance) {
             System.out.println("Insufficient funds.");
         } else {
